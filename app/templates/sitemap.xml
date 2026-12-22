@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>{{ request.url_root }}</loc></url>
+  <url><loc>{{ request.url_root }}products</loc></url>
+  <url><loc>{{ request.url_root }}services</loc></url>
+  <url><loc>{{ request.url_root }}about</loc></url>
+  <url><loc>{{ request.url_root }}who-we-serve</loc></url>
+  <url><loc>{{ request.url_root }}contact</loc></url>
+  {% for product in products %}<url><loc>{{ request.url_root }}products/{{ product.slug }}</loc></url>{% endfor %}
+</urlset>

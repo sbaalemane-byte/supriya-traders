@@ -1,0 +1,16 @@
+<form class="enquiry-form" method="post" action="{{ url_for('enquiries.submit') }}{{ '?category=' ~ (category|default('General Enquiry')) }}">
+  {{ form.hidden_tag() }}
+  <div class="form-grid">
+    <label>{{ form.customer_name.label }}{{ form.customer_name(class="field", placeholder="Your name") }}</label>
+    <label>{{ form.phone.label }}{{ form.phone(class="field", placeholder="Phone number") }}</label>
+    <label>{{ form.email.label }}{{ form.email(class="field", placeholder="Email (optional)") }}</label>
+    <label>{{ form.project_type.label }}{{ form.project_type(class="field", placeholder="House, apartment, commercial or renovation") }}</label>
+  </div>
+  <label>{{ form.location.label }}{{ form.location(class="field", placeholder="Project or delivery location") }}</label>
+  <div class="form-grid">
+    <label>{{ form.product_requirements.label }}{{ form.product_requirements(class="field", placeholder="Products and requirements") }}</label>
+    <label>{{ form.quantity.label }}{{ form.quantity(class="field", placeholder="Quantity, if known") }}</label>
+  </div>
+  <label>{{ form.message.label }}{{ form.message(class="field", rows="4", placeholder="Additional details") }}</label>
+  <button class="button button-gold" type="submit">Submit Enquiry</button>
+</form>

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">SUPRIYA TRADERS · SHIVAMOGGA</p>
+      <h1>Everything You Need to Build. All in One Place.</h1>
+      <p>From quality construction materials to expert product guidance and doorstep delivery, Supriya Traders helps make your construction journey simpler.</p>
+      <div class="button-row"><a class="button button-gold" href="{{ url_for('products.catalogue') }}">Explore Products</a><a class="button button-outline-light" href="{{ url_for('main.contact') }}">Request a Quote</a></div>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="section-heading"><p class="eyebrow">WHY CHOOSE US</p><h2>Reliable support from sourcing to delivery</h2></div>
+    <div class="features-grid">
+      {% for title, text in [('Quality materials','Dependable products for construction and finishing.'),('Competitive procurement','Quantity-based quotations suited to project needs.'),('Flexible delivery','Local and multi-district delivery coordination.'),('Bulk sourcing','Factory-direct procurement assistance where applicable.'),('RMC coordination','Coordinate concrete supply with RMC suppliers.'),('Product consultation','Practical guidance for cement, paint and waterproofing.'),('Customer-focused service','Clear communication and responsive enquiry handling.')] %}
+      <article class="feature"><span>{{ loop.index }}</span><h3>{{ title }}</h3><p>{{ text }}</p></article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<section class="section section-tint">
+  <div class="container">
+    <div class="section-heading"><p class="eyebrow">FEATURED BRANDS</p><h2>Trusted names and everyday essentials</h2></div>
+    <div class="brand-grid">{% for brand in brands %}<article class="brand-card"><strong>{{ brand.name }}</strong></article>{% endfor %}</div>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="section-heading"><p class="eyebrow">OUR SERVICES</p><h2>Support for every stage of construction</h2></div>
+    <div class="card-grid">
+      {% set services=[('Material Supply','Construction materials sourced for homes and projects.'),('Multi-District Delivery','Delivery coordination based on location and order requirements.'),('Bulk Procurement','Factory-direct sourcing support for larger requirements.'),('RMC Coordination','Coordinate ready-mix concrete supply and site delivery.'),('Paint Consultation','Choose paint types, finishes and preparation products.'),('Waterproofing Solutions','Product guidance for leakage and dampness concerns.')] %}
+      {% for title,text in services %}<article class="service-card"><h3>{{ title }}</h3><p>{{ text }}</p><a href="{{ url_for('services.index') }}">Learn more →</a></article>{% endfor %}
+    </div>
+  </div>
+</section>
+<section class="section section-dark">
+  <div class="container">
+    <div class="section-heading"><p class="eyebrow">WHO WE SERVE</p><h2>Solutions shaped around your project</h2></div>
+    <div class="segment-grid">
+      {% for title,text,link in [('Individual Houses','Cement, steel, blocks, paints and waterproofing for dream homes.','Individual House'),('Apartments','Bulk cement and steel, RMC coordination and site delivery.','Apartment'),('Commercial Projects','Sourcing and procurement support for offices and commercial sites.','Commercial'),('Renovation Projects','Paint, putty, waterproofing and repair materials.','Renovation')] %}
+      <article class="segment-card"><h3>{{ title }}</h3><p>{{ text }}</p><a class="button button-gold" href="{{ url_for('main.contact') }}?project={{ link }}">Enquire</a></article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="section-heading"><p class="eyebrow">FEATURED PRODUCTS</p><h2>Explore core construction materials</h2></div>
+    <div class="product-grid">{% for product in featured[:8] %}<article class="product-card"><div class="product-image"><span>{{ product.category.name if product.category else 'Product' }}</span></div><h3>{{ product.name }}</h3><p>{{ product.description }}</p><strong>{{ product.price or 'Request Price' }}</strong><a class="button button-outline" href="{{ url_for('products.detail', slug=product.slug) }}">View Details</a></article>{% else %}<p>No featured products yet.</p>{% endfor %}</div>
+  </div>
+</section>
+<section class="cta"><div class="container cta-inner"><div><p class="eyebrow">START YOUR ENQUIRY</p><h2>Tell us what your project needs.</h2></div><a class="button button-gold" href="{{ url_for('main.contact') }}">Contact Us</a></div></section>
+{% endblock %}

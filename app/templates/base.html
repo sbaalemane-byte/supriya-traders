@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ (business.business_name if business else 'Supriya Traders') }} | {{ (business.tagline if business else 'Building Trust. Delivering Quality.') }}{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}Construction materials supplier in Shivamogga for cement, steel, paints, AAC blocks and project procurement.{% endblock %}">
+  <meta property="og:title" content="{% block og_title %}Supriya Traders{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}Building Trust. Delivering Quality.{% endblock %}">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="{{ request.url }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block head %}{% endblock %}
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"LocalBusiness","name":"{{ business.business_name if business else 'Supriya Traders' }}","description":"Construction materials supplier in Shivamogga","address":{"@type":"PostalAddress","streetAddress":"BH Road","addressLocality":"Shivamogga","addressRegion":"Karnataka","addressCountry":"IN"}{% if business and business.phone %},"telephone":"{{ business.phone }}"{% endif %}}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="{{ url_for('main.index') }}" aria-label="Supriya Traders home">
+        <span class="brand-mark">ST</span>
+        <span><strong>SUPRIYA TRADERS</strong><small>{{ business.tagline if business else 'Building Trust. Delivering Quality.' }}</small></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
+      <div class="nav-links">
+        <a href="{{ url_for('main.index') }}">Home</a>
+        <a href="{{ url_for('products.catalogue') }}">Products</a>
+        <a href="{{ url_for('services.index') }}">Services</a>
+        <a href="{{ url_for('main.who_we_serve') }}">Who We Serve</a>
+        <a href="{{ url_for('main.about') }}">About</a>
+        <a href="{{ url_for('main.contact') }}">Contact</a>
+      </div>
+      <a class="button button-gold nav-quote" href="{{ url_for('main.contact') }}">Request a Quote</a>
+    </nav>
+  </header>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="container flash-area">
+        {% for category, message in messages %}<div class="alert alert-{{ category }}">{{ message }}</div>{% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+  <main>{% block content %}{% endblock %}</main>
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div><div class="footer-brand">SUPRIYA TRADERS</div><p>Construction materials, procurement support and project guidance in Shivamogga.</p></div>
+      <div><h3>Quick Links</h3><a href="{{ url_for('products.catalogue') }}">Products</a><a href="{{ url_for('services.index') }}">Services</a><a href="{{ url_for('main.who_we_serve') }}">Who We Serve</a></div>
+      <div><h3>Contact</h3><p>{{ business.address if business else 'BH Road, Shivamogga, Karnataka' }}</p>{% if business and business.phone %}<a href="tel:{{ business.phone }}">{{ business.phone }}</a>{% endif %}</div>
+    </div>
+    <div class="container footer-bottom">&copy; {{ now.year if now else '2026' }} Supriya Traders</div>
+  </footer>
+  {% if business and business.whatsapp %}
+  <a class="whatsapp-float" href="https://wa.me/{{ business.whatsapp|replace('+','')|replace(' ','') }}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp</a>
+  {% endif %}
+  <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+</body>
+</html>

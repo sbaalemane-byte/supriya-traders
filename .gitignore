@@ -1,0 +1,10 @@
+.env
+instance/
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+*.db
+uploads/

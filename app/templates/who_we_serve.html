@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Customers & Projects | Supriya Traders{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><p class="eyebrow">WHO WE SERVE</p><h1>Support for every kind of construction project</h1></div></section>
+<section class="section"><div class="container segment-page-grid">
+{% for title,benefit,products in [('Individual Houses','From structure to finishing, simplify your material sourcing.','Cement, steel, AAC blocks, paints, waterproofing and RMC coordination'),('Apartments','Coordinate bulk requirements and delivery across project stages.','Bulk cement, steel and TMT, RMC coordination and site delivery'),('Commercial Projects','Source materials and support larger procurement requirements.','Construction sourcing, bulk orders, factory procurement and RMC'),('Renovation Projects','Identify the right products for repair and finishing work.','Paint, putty, waterproofing, cement and repair materials')] %}
+<article class="segment-page-card"><h2>{{ title }}</h2><p>{{ benefit }}</p><h3>Typical requirements</h3><p>{{ products }}</p><a class="button button-outline" href="{{ url_for('main.contact') }}?project={{ title }}">Send a Project Enquiry</a></article>
+{% endfor %}
+</div></section>
+{% endblock %}

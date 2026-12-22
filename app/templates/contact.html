@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Contact Supriya Traders | Shivamogga{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><p class="eyebrow">CONTACT US</p><h1>Let’s discuss your requirement</h1></div></section>
+<section class="section"><div class="container contact-grid">
+  <div><h2>Supriya Traders</h2><p>{{ business.address if business else 'BH Road, Shivamogga, Karnataka' }}</p>
+    {% if business and business.phone %}<p><strong>Phone:</strong> <a href="tel:{{ business.phone }}">{{ business.phone }}</a></p>{% endif %}
+    {% if business and business.email %}<p><strong>Email:</strong> <a href="mailto:{{ business.email }}">{{ business.email }}</a></p>{% endif %}
+    <p><strong>Opening Hours:</strong> {{ business.opening_hours if business else 'Please contact us for current opening hours.' }}</p>
+    {% if business and business.whatsapp %}<div class="button-row"><a class="button button-whatsapp" href="https://wa.me/{{ business.whatsapp|replace('+','')|replace(' ','') }}" target="_blank" rel="noopener">WhatsApp</a>{% endif %}
+    {% if business and business.maps_url %}<a class="button button-outline" href="{{ business.maps_url }}" target="_blank" rel="noopener">Get Directions</a>{% endif %}</div>
+  </div>
+  <div class="contact-form-card"><h2>General enquiry</h2>{% set category=request.args.get('category','General Enquiry') %}{% include "_enquiry_form.html" %}</div>
+</div></section>
+{% if business and business.maps_url %}<section class="map-section"><iframe title="Supriya Traders location" src="{{ business.maps_url }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></section>{% endif %}
+{% endblock %}

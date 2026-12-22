@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Construction Materials Catalogue | Supriya Traders{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><p class="eyebrow">PRODUCT CATALOGUE</p><h1>Materials for every building stage</h1></div></section>
+<section class="section">
+  <div class="container">
+    <form class="catalogue-tools" method="get">
+      <input type="search" name="q" value="{{ request.args.get('q','') }}" placeholder="Search products">
+      <select name="category"><option value="">All categories</option>{% for category in categories %}<option value="{{ category.id }}" {% if request.args.get('category')|int == category.id %}selected{% endif %}>{{ category.name }}</option>{% endfor %}</select>
+      <select name="brand"><option value="">All brands</option>{% for brand in brands %}<option value="{{ brand.id }}" {% if request.args.get('brand')|int == brand.id %}selected{% endif %}>{{ brand.name }}</option>{% endfor %}</select>
+      <button class="button button-dark" type="submit">Search</button>
+    </form>
+    <div class="product-grid">
+      {% for product in products %}
+      <article class="product-card"><div class="product-image"><span>{{ product.category.name if product.category else 'Product' }}</span></div><h3>{{ product.name }}</h3><p>{{ product.brand.name if product.brand else '' }}</p><strong>{{ product.price or 'Request Price' }}</strong><a class="button button-outline" href="{{ url_for('products.detail', slug=product.slug) }}">View Details</a></article>
+      {% else %}<div class="empty-state"><h2>No matching products</h2><p>Try changing the search or filters.</p></div>{% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

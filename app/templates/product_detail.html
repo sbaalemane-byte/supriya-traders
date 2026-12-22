@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }} | Supriya Traders{% endblock %}
+{% block content %}
+<section class="page-hero compact"><div class="container"><p class="eyebrow">{{ product.category.name if product.category else 'Product' }}</p><h1>{{ product.name }}</h1></div></section>
+<section class="section"><div class="container detail-grid">
+  <div class="detail-image">{{ product.category.name if product.category else 'Supriya Traders' }}</div>
+  <div class="detail-copy"><p class="eyebrow">{{ product.brand.name if product.brand else '' }}</p><h2>{{ product.price or 'Request Price' }}</h2><p>{{ product.description or '' }}</p>
+    {% if product.specifications %}<h3>Specifications</h3><p>{{ product.specifications }}</p>{% endif %}
+    {% if product.applications %}<h3>Applications</h3><p>{{ product.applications }}</p>{% endif %}
+    {% if product.variants %}<h3>Available variants</h3><p>{{ product.variants }}</p>{% endif %}
+    {% if business and business.whatsapp %}<a class="button button-whatsapp" target="_blank" rel="noopener" href="https://wa.me/{{ business.whatsapp|replace('+','')|replace(' ','') }}?text={{ ('Hello Supriya Traders, I am interested in ' ~ product.name ~ '. Please share the price and availability.')|urlencode }}">Enquire on WhatsApp</a>{% endif %}
+  </div>
+</div></section>
+<section class="section section-tint"><div class="container narrow"><h2>Request product pricing</h2>{% include "_enquiry_form.html" %}</div></section>
+{% endblock %}
